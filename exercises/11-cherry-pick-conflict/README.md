@@ -51,6 +51,30 @@ The cherry-picked commit was designed to work in a context that does not exist o
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 | Cherry-pick a commit | Right-click commit in Git Log > **Cherry-Pick** | — |
 
+## Resolution Flow
+
+```
+  GoLand (cherry-pick in progress, conflict!)
+       │
+       ▼
+  Git > Resolve Conflicts... → double-click logging/logger.go
+       │
+       ▼
+  ┌──────────────────────────────────────────────┐
+  │  Left = hotfix branch (simple functions)     │
+  │  Right = cherry-picked commit (Logger-based) │
+  │                                              │
+  │  Cannot just Accept Right — context differs! │
+  │  Must ADAPT cherry-picked code to hotfix.    │
+  └──────────────────────────────────────────────┘
+       │
+       ▼
+  Edit center panel: keep hotfix code + add adapted LogError
+       │
+       ▼
+  Click [Apply] → Ctrl+K/Cmd+K → [Commit] → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Open the Merge Dialog

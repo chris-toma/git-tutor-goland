@@ -44,6 +44,27 @@ GoLand's **Resolve Conflicts** dialog will show THREE files with conflicts:
 | Optimize imports | **Code > Optimize Imports** | **Ctrl+Alt+O** (Win/Linux) / **Cmd+Option+O** (macOS) |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand → Git > Resolve Conflicts...
+       │
+       ▼
+  Dialog shows 3 files — resolve in dependency order:
+       │
+       ▼
+  1. config/config.go ── double-click → resolve → [Apply]
+       │                  (this determines your approach)
+       ▼
+  2. task/task.go ─────── double-click → resolve → [Apply]
+       │                  (must match config choice!)
+       ▼
+  3. main.go ──────────── double-click → resolve → [Apply]
+       │                  (must match both above!)
+       ▼
+  Ctrl+K/Cmd+K → [Commit] → go build ./... to verify → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Open the Resolve Conflicts Dialog

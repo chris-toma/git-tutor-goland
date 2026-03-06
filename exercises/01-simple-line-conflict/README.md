@@ -58,6 +58,24 @@ const AppName = "TaskManager Plus"
 | Jump to next difference | — | **F7** |
 | Jump to previous difference | — | **Shift+F7** |
 
+## Resolution Flow
+
+```
+  GoLand → Git > Resolve Conflicts... → double-click main.go
+       │
+       ▼
+  Three-way merge tool opens
+       │
+       ▼
+  Click ✨ (Apply Non-Conflicting Changes)
+       │
+       ▼
+  One conflict region (red) → click >> to Accept Left
+       │                      OR click << to Accept Right
+       ▼
+  Click [Apply] → Ctrl+K/Cmd+K → [Commit] → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Observe the Conflict

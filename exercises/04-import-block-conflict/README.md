@@ -61,6 +61,27 @@ Both sides added different standard library imports and both added the same inte
 | Jump to previous difference | — | **Shift+F7** |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand → Git > Resolve Conflicts... → double-click utils/helpers.go
+       │
+       ▼
+  Click ✨ → F7 to jump to first conflict
+       │
+       ▼
+  Import block: >> then << (Accept Both) → edit center to clean up
+       │
+       ▼
+  Function conflicts: >> then << or edit center
+       │
+       ▼
+  Click [Apply] → Ctrl+Alt+O/Cmd+Option+O (Optimize Imports)
+       │
+       ▼
+  Ctrl+K/Cmd+K → [Commit] → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Open the Merge Tool

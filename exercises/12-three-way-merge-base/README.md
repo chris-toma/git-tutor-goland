@@ -103,6 +103,31 @@ If Side A had REMOVED the empty-title check and replaced it with something else,
 | Jump to previous conflict | — | **Shift+F7** |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  FIRST: Open terminal (Alt+F12 / Option+F12)
+       │
+       ▼
+  ┌────────────────────────────────────────────────────┐
+  │  Examine all three versions:                       │
+  │  git show :1:task/validate.go   ← BASE (original) │
+  │  git show :2:task/validate.go   ← OURS (left)     │
+  │  git show :3:task/validate.go   ← THEIRS (right)  │
+  │                                                    │
+  │  Compare each to base to understand INTENT         │
+  └────────────────────────────────────────────────────┘
+       │
+       ▼
+  Git > Resolve Conflicts... → double-click task/validate.go
+       │
+       ▼
+  Click ✨ → edit center panel → combine ALL checks from both
+       │
+       ▼
+  Click [Apply] → Ctrl+K/Cmd+K → [Commit] → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: View the Merge Base (Optional but Educational)

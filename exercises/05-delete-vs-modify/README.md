@@ -46,6 +46,31 @@ GoLand may present this as a large conflict covering most of the file.
 | Optimize imports | **Code > Optimize Imports** | **Ctrl+Alt+O** (Win/Linux) / **Cmd+Option+O** (macOS) |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand → Git > Resolve Conflicts...
+       │
+       ▼
+  double-click task/store.go
+       │
+       ▼
+  Click ✨ (Apply Non-Conflicting Changes)
+       │
+       ▼
+  ┌─ Decision point: ──────────────────────────┐
+  │  Keep file export (>>)?                    │
+  │  Keep database (<<)?                       │
+  │  Keep BOTH (edit center panel)?            │
+  └────────────────────────────────────────────┘
+       │
+       ▼
+  Resolve main.go too if conflicted (same dialog)
+       │
+       ▼
+  Click [Apply] → Ctrl+K/Cmd+K → [Commit] → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Open the Merge Tool

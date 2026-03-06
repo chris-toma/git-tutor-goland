@@ -69,6 +69,33 @@ When you encounter a conflict, GoLand opens a three-panel merge dialog:
 - **Right panel (Theirs)**: Shows the incoming version -- the branch being merged in.
 - **Center panel (Result)**: The final merged file that will be written to disk. This is what you edit.
 
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  Merge Tool Toolbar: [Apply Non-Conflicting ✨] [Prev ◄] [Next ►]     │
+├─────────────────────┬───────────────────────┬───────────────────────────┤
+│                     │                       │                           │
+│   LEFT PANEL        │   CENTER PANEL        │   RIGHT PANEL             │
+│   "Yours" (Local)   │   "Result" (Output)   │   "Theirs" (Remote)       │
+│                     │                       │                           │
+│   ┌─────────────┐   │   ┌─────────────┐     │   ┌─────────────┐        │
+│   │ Your code   │ >> │   │ Final code  │  << │   │ Their code  │        │
+│   │ from the    │───►│   │ that gets   │◄────│   │ from the    │        │
+│   │ current     │   │   │ saved to    │     │   │ incoming    │        │
+│   │ branch      │   │   │ disk        │     │   │ branch      │        │
+│   └─────────────┘   │   └─────────────┘     │   └─────────────┘        │
+│                     │                       │                           │
+│  >> = Accept Left   │   You can type        │   << = Accept Right       │
+│  X  = Ignore        │   directly here!      │   X  = Ignore             │
+│                     │                       │                           │
+│  GREEN = non-       │                       │   GREEN = non-            │
+│    conflicting      │                       │     conflicting           │
+│  RED = conflict     │                       │   RED = conflict          │
+│                     │                       │                           │
+├─────────────────────┴───────────────────────┴───────────────────────────┤
+│  Status: 2 of 5 differences  |  1 unresolved conflict  |  [Apply] [Cancel] │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
 Key buttons in the merge tool:
 - **Accept Left** (green arrow pointing right from left panel): Apply a change from your side
 - **Accept Right** (green arrow pointing left from right panel): Apply a change from their side
@@ -166,6 +193,159 @@ The **merge base** is the most recent common ancestor commit of two branches. Gi
 ### Reflog
 
 The **reflog** (reference log) records every change to HEAD and branch tips in your local repository. Even if you "lose" commits through a bad rebase or reset, they are almost always recoverable via `git reflog`. View it with `git reflog` or in GoLand's Git Log with "Show All Branches."
+
+## Workflow Diagrams
+
+### Merge Conflict Resolution Flow (GoLand)
+
+```
+  Run setup.sh → Open workspace in GoLand (File > Open...)
+       │
+       ▼
+  GoLand shows notification: "Merge conflicts detected"
+       │
+       ▼
+  Git > Resolve Conflicts...
+       │
+       ▼
+  ┌─────────────────────────────────────────┐
+  │  Conflicts dialog shows file list       │
+  │  Double-click a file (or click Merge)   │
+  └─────────────────────────────────────────┘
+       │
+       ▼
+  Three-way merge tool opens
+       │
+       ▼
+  Click ✨ "Apply Non-Conflicting Changes" (magic wand)
+       │
+       ▼
+  For each RED conflict region:
+       │
+       ├── Accept Left?  → Click >> arrow
+       ├── Accept Right? → Click << arrow
+       ├── Accept Both?  → Click >> then <<
+       └── Custom?       → Type in center panel
+       │
+       ▼
+  Press F7 to jump to next conflict → repeat
+       │
+       ▼
+  Status bar shows "0 unresolved conflicts"
+       │
+       ▼
+  Click [Apply] button
+       │
+       ▼
+  More conflicted files? → Double-click next file, repeat
+       │
+       no
+       │
+       ▼
+  Ctrl+K / Cmd+K → Commit dialog → [Commit] → Done ✓
+```
+
+### Rebase Conflict Resolution Flow (GoLand)
+
+```
+  Run setup.sh → Open workspace in GoLand
+       │
+       ▼
+  Bottom-right shows "Rebasing..." or "HEAD detached"
+       │
+       ▼
+  ┌───────────────────────────────────────────────┐
+  │  REMEMBER: During rebase the panels SWAP:     │
+  │  Left  ("Yours")  = branch rebasing ONTO      │
+  │  Right ("Theirs") = YOUR commits (replayed)   │
+  │                                               │
+  │  Your code is on the RIGHT, not the left!     │
+  └───────────────────────────────────────────────┘
+       │
+       ▼
+  Git > Resolve Conflicts... → Three-way merge tool
+       │
+       ▼
+  Resolve all conflicts (same as merge flow)
+       │
+       ▼
+  Click [Apply]
+       │
+       ▼
+  Git > Continue Rebase    ← NOT "Commit"!
+       │
+       ▼
+  More commits to replay? ──yes── Another conflict
+       │                          Git > Resolve Conflicts...
+       no                         Repeat
+       │
+       ▼
+  Rebase complete → Alt+9/Cmd+9 → Log tab → verify linear history ✓
+```
+
+### Interactive Rebase (Squash) Flow (GoLand)
+
+```
+  Open Git Log tab (Alt+9 / Cmd+9 → Log)
+       │
+       ▼
+  Right-click base commit → "Interactively Rebase from Here..."
+       │
+       ▼
+  ┌────────────────────────────────────────────┐
+  │  Interactive Rebase dialog:                │
+  │  Commit 1: [pick  ▼]  "add feature"       │
+  │  Commit 2: [squash▼]  "refine feature"    │
+  │  Commit 3: [pick  ▼]  "add validation"    │
+  │  Commit 4: [squash▼]  "improve validation"│
+  │  Commit 5: [squash▼]  "add completion"    │
+  │                                            │
+  │  [Start Rebasing]                          │
+  └────────────────────────────────────────────┘
+       │
+       ▼
+  Conflict during squash!
+       │
+       ▼
+  Git > Resolve Conflicts... → resolve → [Apply]
+       │
+       ▼
+  Git > Continue Rebase → edit commit message → confirm
+       │
+       ▼
+  More conflicts? → resolve → continue → repeat
+       │
+       ▼
+  All squashes done → Log tab → verify fewer commits ✓
+```
+
+### Cherry-Pick Flow (GoLand)
+
+```
+  Open Git Log (Alt+9 / Cmd+9 → Log tab)
+       │
+       ▼
+  Switch to "All Branches" view (dropdown at top)
+       │
+       ▼
+  Find the commit on the source branch
+       │
+       ▼
+  Right-click commit → "Cherry-Pick"
+       │
+       ├── No conflict → Cherry-pick complete ✓
+       │
+       └── Conflict!
+            │
+            ▼
+       Git > Resolve Conflicts... → resolve → [Apply]
+            │
+            ▼
+       git add → git commit (or Ctrl+K / Cmd+K)
+            │
+            ▼
+       Cherry-pick complete ✓
+```
 
 ## How to Use the Exercises
 

@@ -54,6 +54,36 @@ Each time, the base version is the result of the PREVIOUS resolution. So your re
 | Jump to previous conflict | — | **Shift+F7** |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand (rebase in progress, conflict 1/3)
+       │
+       ▼
+  ┌─ Round 1: your commit 1 replayed ──────────────────┐
+  │  Git > Resolve Conflicts... → resolve task/task.go  │
+  │  Combine main + your commit 1                       │
+  │  [Apply] → Git > Continue Rebase                    │
+  └─────────────────────────────────────────────────────┘
+       │
+       ▼
+  ┌─ Round 2: your commit 2 replayed ──────────────────┐
+  │  NEW conflict (base = Round 1's result)             │
+  │  Resolve → add commit 2's methods                   │
+  │  [Apply] → Git > Continue Rebase                    │
+  └─────────────────────────────────────────────────────┘
+       │
+       ▼
+  ┌─ Round 3: your commit 3 replayed ──────────────────┐
+  │  NEW conflict (base = Round 2's result)             │
+  │  Resolve → add commit 3's methods                   │
+  │  [Apply] → Git > Continue Rebase                    │
+  └─────────────────────────────────────────────────────┘
+       │
+       ▼
+  Rebase complete → Log tab → verify linear history ✓
+```
+
 ## Step-by-Step: Resolving All Three Conflicts
 
 You will resolve three conflicts in sequence. After each resolution, you continue the rebase and immediately hit the next conflict. Stay focused -- each resolution builds on the previous one.

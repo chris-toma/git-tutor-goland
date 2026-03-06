@@ -45,6 +45,30 @@ Each hunk is separated by non-conflicting code (like `printVersion()` which neit
 | Jump to previous conflict | — | **Shift+F7** |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand → Git > Resolve Conflicts... → double-click cmd/cli.go
+       │
+       ▼
+  Click ✨ (Apply Non-Conflicting Changes)
+       │
+       ▼
+  F7 → Hunk 1 (Command struct) → >> then << (Accept Both)
+       │
+       ▼
+  F7 → Hunk 2 (parseArgs) → edit center panel (combine both)
+       │
+       ▼
+  F7 → Hunk 3 (printHelp) → edit center panel (combine help text)
+       │
+       ▼
+  F7 → Hunk 4 (executeCommand) → edit center panel (combine logic)
+       │
+       ▼
+  Status bar: "0 unresolved" → [Apply] → Ctrl+K/Cmd+K → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Open the Merge Tool

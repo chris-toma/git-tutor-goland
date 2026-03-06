@@ -71,6 +71,34 @@ This is the **opposite** of what you would expect. Your code is on the RIGHT, no
 | Jump to previous conflict | — | **Shift+F7** |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand (rebase in progress — check bottom-right for "Rebasing")
+       │
+       ▼
+  ┌──────────────────────────────────────────────────┐
+  │  PANELS ARE SWAPPED:                             │
+  │  Left ("Yours")  = main (NOT your feature!)      │
+  │  Right ("Theirs") = YOUR feature code             │
+  └──────────────────────────────────────────────────┘
+       │
+       ▼
+  Git > Resolve Conflicts... → double-click task/store.go
+       │
+       ▼
+  Click ✨ → resolve conflicts (Accept Both for methods)
+       │
+       ▼
+  Click [Apply]
+       │
+       ▼
+  Git > Continue Rebase    ← NOT Commit!
+       │
+       ▼
+  Alt+9/Cmd+9 → Log tab → verify linear history ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Notice the Rebase State

@@ -47,6 +47,25 @@ This is much more complex than a single-line conflict. The two implementations h
 | Jump to previous difference | — | **Shift+F7** |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand → Git > Resolve Conflicts... → double-click task/task.go
+       │
+       ▼
+  Click ✨ (Apply Non-Conflicting Changes)
+       │
+       ▼
+  Large conflict region (entire function body)
+       │
+       ├── Accept Left (>> for all): keep fmt.Sprintf version
+       ├── Accept Right (<< for all): keep strings.Builder version
+       └── Edit center panel: combine both approaches manually
+       │
+       ▼
+  Click [Apply] → Ctrl+K/Cmd+K → [Commit] → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Open the Merge Dialog

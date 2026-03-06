@@ -45,6 +45,30 @@ The conflict will span multiple areas of `task/task.go`:
 | Optimize imports | **Code > Optimize Imports** | **Ctrl+Alt+O** (Win/Linux) / **Cmd+Option+O** (macOS) |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand → Git > Resolve Conflicts... → double-click task/task.go
+       │
+       ▼
+  Click ✨ (Apply Non-Conflicting Changes)
+       │
+       ▼
+  Multiple conflicts (struct, constructor, String method)
+       │
+       ▼
+  For struct: click >> then << ("Accept Both" — keep ALL fields)
+       │
+       ▼
+  For other conflicts: edit center panel to combine
+       │
+       ▼
+  F7 to check no conflicts remain
+       │
+       ▼
+  Click [Apply] → Ctrl+K/Cmd+K → [Commit] → Done ✓
+```
+
 ## Step-by-Step: Resolving in GoLand
 
 ### Step 1: Open the Merge Dialog

@@ -59,6 +59,42 @@ Conflicts will arise because commit 2 modifies lines that commit 1 introduced, a
 | Jump to next conflict | — | **F7** |
 | Undo in center panel | — | **Ctrl+Z** (Win/Linux) / **Cmd+Z** (macOS) |
 
+## Resolution Flow
+
+```
+  GoLand → Alt+9/Cmd+9 → Log tab
+       │
+       ▼
+  Right-click initial commit → "Interactively Rebase from Here..."
+       │
+       ▼
+  Set actions: pick, squash, pick, squash, squash
+       │
+       ▼
+  [Start Rebasing]
+       │
+       ▼
+  ┌─ Squash 2→1: Conflict! ────────────────────┐
+  │  Git > Resolve Conflicts...                 │
+  │  Resolve → [Apply] → Git > Continue Rebase  │
+  │  Edit combined commit message               │
+  └─────────────────────────────────────────────┘
+       │
+       ▼
+  ┌─ Squash 4→3: Conflict! ────────────────────┐
+  │  Same process: Resolve → Apply → Continue   │
+  └─────────────────────────────────────────────┘
+       │
+       ▼
+  ┌─ Squash 5→(3+4): may conflict ─────────────┐
+  │  Resolve if needed → Apply → Continue       │
+  │  Edit combined commit message               │
+  └─────────────────────────────────────────────┘
+       │
+       ▼
+  Log tab → verify 2 commits (down from 5) ✓
+```
+
 ## Step-by-Step: Interactive Rebase in GoLand
 
 ### Step 1: Open the Git Log
